@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPMCS | Virtualization Monitor</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">V</div><div><b>VPMCS</b><small>Cloud &amp; Virtualization</small></div></div>
+    <nav class="navigation" aria-label="Main navigation">
+      <button class="nav active" type="button" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav" type="button" data-view="performance"><span>◷</span> Performance</button>
+      <button class="nav" type="button" data-view="comparison"><span>▤</span> VM Comparison</button>
+      <button class="nav" type="button" data-view="system"><span>⚙</span> System Info</button>
+    </nav>
+    <div class="side-note">A6 PROJECT<br><span>Virtualization and Cloud Computing</span></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">MONITORING CENTER</p><h1 id="page-title">Performance Overview</h1><p class="muted" id="page-description">Monitor system resources and compare virtualization workloads.</p></div><div class="live"><i></i> LIVE MONITORING</div></header>
+
+    <section class="view active" id="view-overview">
+      <section class="info">
+        <div><span>HOST MACHINE</span><b id="host">Loading...</b></div><div><span>OPERATING SYSTEM</span><b id="platform">Loading...</b></div><div><span>CPU CORES</span><b id="cores">--</b></div><div><span>SYSTEM UPTIME</span><b id="uptime">--</b></div>
+      </section>
+      <section class="metrics">
+        <article class="metric"><div class="metric-top"><span>CPU UTILIZATION</span><span class="symbol">⌁</span></div><strong id="cpu">--%</strong><div class="track"><div id="cpu-bar"></div></div><small>Live processor usage</small></article>
+        <article class="metric"><div class="metric-top"><span>MEMORY USAGE</span><span class="symbol">▤</span></div><strong id="ram">--%</strong><div class="track"><div id="ram-bar"></div></div><small id="ram-detail">RAM consumption</small></article>
+        <article class="metric"><div class="metric-top"><span>DISK USAGE</span><span class="symbol">▣</span></div><strong id="disk">--%</strong><div class="track"><div id="disk-bar"></div></div><small id="disk-detail">Storage consumption</small></article>
+        <article class="metric"><div class="metric-top"><span>NETWORK RECEIVED</span><span class="symbol">⇣</span></div><strong id="recv">-- MB</strong><div class="track"><div id="network-bar"></div></div><small id="sent">Sent: -- MB</small></article>
+      </section>
+      <section class="grid">
+        <article class="panel"><div class="panel-head"><div><h2>Live Resource Trends</h2><p>Updates every 2 seconds</p></div><span class="tag">LIVE HOST DATA</span></div><div class="chart-area"><canvas id="trend"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Resource Distribution</h2><p>Current host utilization</p></div></div><div class="chart-area"><canvas id="donut"></canvas></div></article>
+      </section>
+    </section>
+
+    <section class="view" id="view-performance">
+      <div class="section-intro"><h2>Live Performance Monitoring</h2><p>CPU, memory, storage and network readings from the machine running this Flask application.</p></div>
+      <section class="metrics">
+        <article class="metric"><div class="metric-top"><span>CPU UTILIZATION</span><span class="symbol">⌁</span></div><strong id="perf-cpu">--%</strong><div class="track"><div id="perf-cpu-bar"></div></div><small>Live processor usage</small></article>
+        <article class="metric"><div class="metric-top"><span>MEMORY USAGE</span><span class="symbol">▤</span></div><strong id="perf-ram">--%</strong><div class="track"><div id="perf-ram-bar"></div></div><small id="perf-ram-detail">RAM consumption</small></article>
+        <article class="metric"><div class="metric-top"><span>DISK USAGE</span><span class="symbol">▣</span></div><strong id="perf-disk">--%</strong><div class="track"><div id="perf-disk-bar"></div></div><small id="perf-disk-detail">Storage consumption</small></article>
+        <article class="metric"><div class="metric-top"><span>NETWORK RECEIVED</span><span class="symbol">⇣</span></div><strong id="perf-recv">-- MB</strong><div class="track"><div id="perf-network-bar"></div></div><small id="perf-sent">Sent: -- MB</small></article>
+      </section>
+      <section class="panel"><div class="panel-head"><div><h2>Performance History</h2><p>Live CPU and RAM trend, refreshed every 2 seconds</p></div><span class="tag">LIVE HOST DATA</span></div><div class="chart-area large"><canvas id="perf-trend"></canvas></div></section>
+      <section class="panel"><div class="panel-head"><div><h2>Current Resource Distribution</h2><p>Percentage utilization</p></div></div><div class="chart-area"><canvas id="perf-donut"></canvas></div></section>
+    </section>
+
+    <section class="view" id="view-comparison">
+      <section class="panel comparison"><div class="panel-head"><div><h2>Virtualization Performance Comparison</h2><p>Physical host versus demonstration virtual machine profiles</p></div><span class="tag sample">LIVE + SAMPLE</span></div>
+        <div id="notice" class="notice">Loading comparison...</div><div class="table-wrap"><table><thead><tr><th>Environment</th><th>CPU %</th><th>RAM %</th><th>Disk %</th><th>Data type</th></tr></thead><tbody id="compare-body"><tr><td colspan="5">Loading comparison data...</td></tr></tbody></table></div>
+        <div class="chart-area large"><canvas id="compare-chart"></canvas></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-system">
+      <section class="panel"><div class="panel-head"><div><h2>System Information</h2><p>Technical details of the machine running this application</p></div><span class="tag">SYSTEM DETAILS</span></div>
+        <div class="system-grid">
+          <div class="system-item"><span>HOSTNAME</span><b id="sys-host">Loading...</b></div><div class="system-item"><span>OPERATING SYSTEM</span><b id="sys-platform">Loading...</b></div>
+          <div class="system-item"><span>PROCESSOR</span><b id="sys-processor">Loading...</b></div><div class="system-item"><span>ARCHITECTURE</span><b id="sys-architecture">Loading...</b></div>
+          <div class="system-item"><span>LOGICAL CPU CORES</span><b id="sys-cores">--</b></div><div class="system-item"><span>PYTHON VERSION</span><b id="sys-python">Loading...</b></div>
+          <div class="system-item"><span>TOTAL RAM</span><b id="sys-ram">--</b></div><div class="system-item"><span>TOTAL DISK</span><b id="sys-disk">--</b></div>
+          <div class="system-item"><span>SYSTEM UPTIME</span><b id="sys-uptime">--</b></div><div class="system-item"><span>MONITORING MODE</span><b>Live host/container metrics</b></div>
+        </div>
+        <p class="system-note">When deployed to a cloud platform, these details describe the cloud service/container, not your personal laptop.</p>
+      </section>
+    </section>
+    <footer>Virtualization Performance Monitoring and Comparison System <span>Academic A6 Project</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
